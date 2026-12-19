@@ -1,52 +1,55 @@
-## Digital Clock with Responsive Design
+<p align="center">
+  <img src="docs/assets/header.gif" alt="Digital Clock" width="900">
+</p>
 
-This project is a digital clock that displays the current time, date, and includes some visual enhancements. It's designed to be responsive and adapt to different screen sizes.
+<p align="center">
+  <img alt="HTML" src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white">
+  <img alt="CSS" src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black">
+  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-brightgreen">
+</p>
 
-### Features:
+# Digital Clock
 
-* Displays hours, minutes, seconds, milliseconds, day, date, month, and year.
-* Uses clear and easily readable fonts.
-* Responsive design ensures the clock looks good on various devices (desktops, tablets, mobiles).
-* Includes a visually appealing background for the clock.
+A single-page digital clock in plain HTML, CSS and JavaScript. It shows hours, minutes, seconds and hundredths of a second, with the weekday, date, month and year underneath, on a purple gradient with two decorative shapes.
 
+Live page: https://dusetrive.github.io/Digital-Clock/
 
-### Technologies Used:
+![Screenshot of the clock](image.png)
 
-* HTML: Defines the structure of the webpage.
-* CSS: Styles the visual elements of the webpage, including the clock layout, fonts, colors, and background.
-* JavaScript: Provides dynamic functionality by retrieving the current date and time and updating the displayed values.
+*(The screenshot predates the label fix: the last field is now labelled "Hundredths".)*
 
-### Accessing the Project:
-* You can access the live version of the digital clock here: https://dusetrive.github.io/JS-Clock/
+## How it works
 
-### Running the Project:
+- `script.js` reads the browser's local time with `new Date()` every 10 ms and writes zero-padded values into the page.
+- The last field is hundredths of a second (milliseconds divided by 10).
+- Day and month names are in English, from fixed arrays in `script.js`.
+- Everything runs in the browser. There are no dependencies, no build step and no network calls.
 
-1. Clone or download the project files.
-2. Open the `index.html` file in a web browser.
-3. The clock should display the current date and time automatically.
+## Run it
 
-### Screenshots:
-![Alt text](image.png)
+1. Clone or download the repository.
+2. Open `index.html` in a browser.
 
-### Customization:
+That is all; the clock starts straight away.
 
-* You can customize the appearance of the clock by modifying the CSS styles in the `style.css` file.
-* Adjust colors, fonts, and background images to match your preferences.
-* The JavaScript code can be further extended to add features like alarms or timers.
+## Customise
 
+- Colours, sizes and the background are in `style.css` (`.hero` gradient, `.box::before` square, `.box::after` circle).
+- The labels under the digits are CSS `::after` content on `#hrs`, `#min`, `#sec` and `#mis`.
+- The font is `Poppins` if you have it installed, otherwise the browser's sans-serif. No web font is loaded.
+- The clock box is a fixed 900 px wide, so it suits desktop screens best; narrow screens will need extra CSS.
 
-### Additional Notes:
+## Project layout
 
-* This project is a basic example of a digital clock with responsive design.
-* You can use this as a starting point to create more complex and feature-rich clock applications.
-* Feel free to experiment with different functionalities and visual styles.
+```
+index.html        Page markup
+style.css         Layout, colours, labels
+script.js         Clock logic (gettime, run every 10 ms)
+image.png         Screenshot used in this README
+docs/assets/      README header GIF
+```
 
+## Licence
 
-### Contributing:
-
-This project is open for contributions. If you have any improvements or suggestions, feel free to fork the repository and submit a pull request.
-
-
-### License:
-
-This project is licensed under the MIT License: [https://opensource.org/licenses/MIT](https://opensource.org/licenses/MIT). You are free to use, modify, and distribute the code under the terms of this license.
+No licence file is included yet.
